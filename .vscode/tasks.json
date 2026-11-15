@@ -1,0 +1,63 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Zephyr: Build",
+            "type": "shell",
+            "command": "west build",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "ZEPHYR_BASE": "/home/vidimuswolf/zephyrproject/zephyr",
+                    "PATH": "/home/vidimuswolf/zephyrproject/.venv/bin:${env:PATH}"
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Zephyr: Pristine Build",
+            "type": "shell",
+            "command": "west build -p always -b esp32_devkitc/esp32/procpu . -- -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "ZEPHYR_BASE": "/home/vidimuswolf/zephyrproject/zephyr",
+                    "PATH": "/home/vidimuswolf/zephyrproject/.venv/bin:${env:PATH}"
+                }
+            },
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Zephyr: Flash ESP32",
+            "type": "shell",
+            "command": "west flash --esp-device /dev/ttyUSB0",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "ZEPHYR_BASE": "/home/vidimuswolf/zephyrproject/zephyr",
+                    "PATH": "/home/vidimuswolf/zephyrproject/.venv/bin:${env:PATH}"
+                }
+            },
+            "dependsOn": ["Zephyr: Build"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Zephyr: Serial Monitor",
+            "type": "shell",
+            "command": "west espressif monitor -p /dev/ttyUSB0",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "ZEPHYR_BASE": "/home/vidimuswolf/zephyrproject/zephyr",
+                    "PATH": "/home/vidimuswolf/zephyrproject/.venv/bin:${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        }
+    ]
+}

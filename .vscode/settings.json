@@ -1,0 +1,17 @@
+{
+    "cmake.sourceDirectory": "/home/vidimuswolf/Documents/resiliocore",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/build",
+        "--header-insertion=never",
+        "--background-index",
+        "--completion-style=detailed",
+        "--query-driver=/home/vidimuswolf/zephyr-sdk-1.0.1/**/bin/*g++"
+    ],
+    "python.defaultInterpreterPath": "/home/vidimuswolf/zephyrproject/.venv/bin/python",
+    "terminal.integrated.env.linux": {
+        "ZEPHYR_BASE": "/home/vidimuswolf/zephyrproject/zephyr",
+        "PATH": "/home/vidimuswolf/zephyrproject/.venv/bin:${env:PATH}",
+        "ZEPHYR_SDK_INSTALL_DIR": "/home/vidimuswolf/zephyr-sdk-1.0.1"
+    }
+}
