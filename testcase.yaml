@@ -1,0 +1,8 @@
+sample:
+  name: ResilioCore Firmware
+  description: Robotics firmware for ESP32
+tests:
+  sample.resiliocore.build:
+    platform_allow:
+      - esp32_devkitc/esp32/procpu
+    build_only: true

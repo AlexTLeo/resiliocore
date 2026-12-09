@@ -1,0 +1,8 @@
+<testsuites>
+	<testsuite name="esp32_devkitc/esp32/procpu" timestamp="2026-12-09T22:22:34.328098" time="0.0" tests="1" failures="0" errors="0" skipped="0">
+		<properties>
+			<property name="version" value="v4.5.0-2961-g7cd4b562b30a" />
+		</properties>
+		<testcase classname="esp32_devkitc/esp32/procpu:sample.resiliocore.build" name="sample.resiliocore.build" time="0.00" />
+	</testsuite>
+</testsuites>

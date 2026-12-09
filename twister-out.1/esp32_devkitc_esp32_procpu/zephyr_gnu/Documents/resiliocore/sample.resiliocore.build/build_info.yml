@@ -1,0 +1,60 @@
+cmake:
+  application:
+    configuration-dir: '/home/vidimuswolf/Documents/resiliocore'
+    source-dir: '/home/vidimuswolf/Documents/resiliocore'
+  board:
+    name: 'esp32_devkitc'
+    path:
+     - '/home/vidimuswolf/zephyrproject/zephyr/boards/espressif/esp32_devkitc'
+    qualifiers: 'esp32/procpu'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/bindings'
+    files:
+     - '/home/vidimuswolf/zephyrproject/zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu.dts'
+     - '/home/vidimuswolf/Documents/resiliocore/app.overlay'
+    include-dirs:
+     - '/home/vidimuswolf/zephyrproject/modules/hal/ambiq/dts'
+     - '/home/vidimuswolf/zephyrproject/modules/hal/atmel/include'
+     - '/home/vidimuswolf/zephyrproject/modules/hal/bouffalolab/include'
+     - '/home/vidimuswolf/zephyrproject/modules/hal/bouffalolab/include/zephyr'
+     - '/home/vidimuswolf/zephyrproject/modules/hal/gigadevice/include'
+     - '/home/vidimuswolf/zephyrproject/modules/hal/infineon/dts'
+     - '/home/vidimuswolf/zephyrproject/modules/hal/microchip/include'
+     - '/home/vidimuswolf/zephyrproject/modules/hal/microchip/dts'
+     - '/home/vidimuswolf/zephyrproject/modules/hal/nuvoton/dts'
+     - '/home/vidimuswolf/zephyrproject/modules/hal/nxp/dts'
+     - '/home/vidimuswolf/zephyrproject/modules/hal/stm32/dts'
+     - '/home/vidimuswolf/Documents/resiliocore/include'
+     - '/home/vidimuswolf/zephyrproject/zephyr/include'
+     - '/home/vidimuswolf/zephyrproject/zephyr/include/zephyr'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/common'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/vendor'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/tricore'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/rx'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/x86'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/xtensa'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/sparc'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/riscv'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/posix'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/arm64'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/arm'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts/arc'
+     - '/home/vidimuswolf/zephyrproject/zephyr/dts'
+    user-files:
+     - '/home/vidimuswolf/Documents/resiliocore/app.overlay'
+  kconfig:
+    files:
+     - '/home/vidimuswolf/zephyrproject/zephyr/boards/espressif/esp32_devkitc/esp32_devkitc_procpu_defconfig'
+     - '/home/vidimuswolf/Documents/resiliocore/prj.conf'
+     - '/home/vidimuswolf/Documents/resiliocore/twister-out/esp32_devkitc_esp32_procpu/zephyr_gnu/Documents/resiliocore/sample.resiliocore.build/zephyr/misc/generated/extra_kconfig_options.conf'
+    user-files:
+     - '/home/vidimuswolf/Documents/resiliocore/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: '/home/vidimuswolf/.zephyr_ide/toolchains/zephyr-sdk-1.0.1'
+  zephyr:
+    version: '4.5.99'
+    zephyr-base: '/home/vidimuswolf/zephyrproject/zephyr'
+version: '0.1.0'
