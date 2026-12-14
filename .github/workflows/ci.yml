@@ -1,0 +1,64 @@
+name: ResilioCore CI
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+
+jobs:
+  twister-check:
+    name: Twister Build & Test Check
+    runs-on: ubuntu-latest
+    env:
+      HOME: /tmp/ci-home
+      ZEPHYR_SDK_INSTALL_DIR: /opt/toolchains
+    container:
+      image: ghcr.io/zephyrproject-rtos/zephyr-build:main
+      options: --user 1001:1001
+
+    steps:
+      - name: Checkout ResilioCore
+        uses: actions/checkout@v4
+        with:
+          path: resiliocore
+
+      - name: Initialize West Workspace
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p "$HOME"
+          west init -l resiliocore
+          west update --narrow -o=--depth=1
+          west zephyr-export
+
+      - name: Install Python Dependencies
+        run: |
+          mkdir -p "$HOME/py-packages"
+          /opt/python/venv/bin/pip install --no-cache-dir --upgrade --target="$HOME/py-packages" \
+            -r "$(west topdir)/zephyr/scripts/requirements-base.txt" \
+            junit2html
+          echo "PYTHONPATH=$HOME/py-packages" >> $GITHUB_ENV
+          echo "$HOME/py-packages/bin" >> $GITHUB_PATH
+                
+      - name: Run Twister & Generate HTML Report
+        working-directory: ${{ github.workspace }}/resiliocore
+        run: |
+          TWISTER_EXIT=0
+          west twister -T . --build-only --inline-logs -v || TWISTER_EXIT=$?
+          if [ -f twister-out/twister.xml ]; then
+            junit2html twister-out/twister.xml twister-out/report.html
+          elif [ "$TWISTER_EXIT" -eq 0 ]; then
+            echo "Twister completed without producing twister-out/twister.xml" >&2
+            exit 1
+          else
+            echo "Twister failed before producing XML; skipping HTML report."
+          fi
+          exit $TWISTER_EXIT
+
+      - name: Upload Twister Reports (XML & HTML)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: twister-reports
+          path: |
+            resiliocore/twister-out/twister.xml
+            resiliocore/twister-out/report.html
