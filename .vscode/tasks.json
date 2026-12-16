@@ -58,6 +58,13 @@
                 }
             },
             "problemMatcher": []
+        },
+        {
+            "label": "Zephyr: Twister Build Check",
+            "type": "shell",
+            "command": "west twister -T . --build-only -v; junit2html twister-out/twister.xml twister-out/report.html",
+            "group": "test",
+            "problemMatcher": []
         }
     ]
 }
